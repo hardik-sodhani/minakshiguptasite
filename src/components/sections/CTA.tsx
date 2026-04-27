@@ -1,51 +1,47 @@
-import Image from 'next/image';
-import { FaInstagram, FaWhatsapp, FaEnvelope } from 'react-icons/fa';
+import { contactOptions } from '@/data/content';
+import ButtonLink from '@/components/ui/ButtonLink';
 
 export default function CTA() {
   return (
-    <section className="bg-brand-beige px-6 py-8 md:py-4">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
-        {/* Left - MG Logo (desktop only) */}
-        <div className="hidden md:flex w-full md:w-1/2 justify-center md:justify-start">
-          <Image
-            src="/icons/mglogo.png" // Adjust if needed
-            alt="MG Logo"
-            width={300}
-            height={300}
-            className="w-auto h-auto max-w-[250px] md:max-w-[300px]"
-          />
-        </div>
-
-
-        {/* Right - Text and Icons */}
-        <div className="w-full md:w-1/2 text-center md:text-left">
-          <h2 className="text-3xl font-heading font-bold text-brand-darkTeal mb-4 leading-snug">
-            Reach out to <br className="hidden md:inline" /> book a call
-          </h2>
-          <p className="text-brand-charcoal mb-6 max-w-md mx-auto md:mx-0">
-            MG Consultancy exists to offer calm in the chaos – the guide that protects your vision,
-            your values, and your investment.
-          </p>
-
-          <div className="flex justify-center md:justify-start gap-6 text-2xl text-brand-darkTeal">
-            <a
-              href="https://instagram.com/mgweddingconsultancy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaInstagram />
-            </a>
-            <a
-              href="https://wa.me/919396548547"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaWhatsapp className="text-green-600" />
-            </a>
-            <a href="mailto:weddingsconsultancy@gmail.com">
-              <FaEnvelope />
-            </a>
+    <section className="bg-brand-beige px-5 py-24 md:px-8">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-brand-darkTeal text-brand-lightBeige">
+        <div className="grid gap-10 p-8 md:p-12 lg:grid-cols-[0.95fr_1.05fr] lg:p-16">
+          <div>
+            <p className="font-heading text-xs uppercase tracking-[0.24em] text-brand-mint">
+              Contact
+            </p>
+            <h2 className="mt-5 font-heading text-4xl leading-tight md:text-6xl">
+              Start with clarity.
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-8 text-brand-lightBeige/80 md:text-lg">
+              Whether you are just beginning or already deep in the planning
+              process, share where you are. Minakshi will help identify the
+              right next step.
+            </p>
+            <ButtonLink href="/contact" variant="light" className="mt-9">
+              Schedule a Discovery Call
+            </ButtonLink>
           </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {contactOptions.map((option) => (
+              <a
+                key={option.kind}
+                href={option.href}
+                target={option.href.startsWith('http') ? '_blank' : undefined}
+                rel={option.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="rounded-3xl border border-brand-lightBeige/20 bg-brand-lightBeige/10 p-6 transition hover:bg-brand-lightBeige/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lightBeige"
+              >
+                <h3 className="font-heading text-2xl">{option.label}</h3>
+                <p className="mt-3 text-sm leading-6 text-brand-lightBeige/70">
+                  {option.description}
+                </p>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="border-t border-brand-lightBeige/15 px-8 py-5 text-sm text-brand-lightBeige/70 md:px-16">
+          Email: weddingsconsultancy@gmail.com · WhatsApp: +91 93965 48547
         </div>
       </div>
     </section>
